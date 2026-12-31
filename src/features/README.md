@@ -1,0 +1,1 @@
+Bu katalog keyingi bosqichlardagi `barter`, `requests`, `rentals`, `matching`, `location`, `search` va `auth` modullari uchun ajratilgan. Har bir modul o‘z komponentlari, validatsiyasi va server kodini shu yerda saqlaydi.

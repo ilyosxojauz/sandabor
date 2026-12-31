@@ -1,0 +1,1196 @@
+[
+  {
+    "id": "UZB008D001",
+    "regionId": "UZB008",
+    "name": "Termiz",
+    "kind": "district"
+  },
+  {
+    "id": "UZB005D001",
+    "regionId": "UZB005",
+    "name": "Nurota",
+    "kind": "district"
+  },
+  {
+    "id": "UZB005D002",
+    "regionId": "UZB005",
+    "name": "Navoiy shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB002D001",
+    "regionId": "UZB002",
+    "name": "Jondor",
+    "kind": "district"
+  },
+  {
+    "id": "UZB002D002",
+    "regionId": "UZB002",
+    "name": "Buxoro",
+    "kind": "district"
+  },
+  {
+    "id": "UZB002D003",
+    "regionId": "UZB002",
+    "name": "Olot",
+    "kind": "district"
+  },
+  {
+    "id": "UZB002D004",
+    "regionId": "UZB002",
+    "name": "Qorako'l",
+    "kind": "district"
+  },
+  {
+    "id": "UZB004D001",
+    "regionId": "UZB004",
+    "name": "Kasbi",
+    "kind": "district"
+  },
+  {
+    "id": "UZB004D002",
+    "regionId": "UZB004",
+    "name": "Mirishkor",
+    "kind": "district"
+  },
+  {
+    "id": "UZB004D003",
+    "regionId": "UZB004",
+    "name": "Nishon",
+    "kind": "district"
+  },
+  {
+    "id": "UZB004D004",
+    "regionId": "UZB004",
+    "name": "Muborak",
+    "kind": "district"
+  },
+  {
+    "id": "UZB002D005",
+    "regionId": "UZB002",
+    "name": "Qorovulbozor",
+    "kind": "district"
+  },
+  {
+    "id": "UZB007D001",
+    "regionId": "UZB007",
+    "name": "Nurobod",
+    "kind": "district"
+  },
+  {
+    "id": "UZB002D006",
+    "regionId": "UZB002",
+    "name": "Shofirkon",
+    "kind": "district"
+  },
+  {
+    "id": "UZB002D007",
+    "regionId": "UZB002",
+    "name": "Romitan",
+    "kind": "district"
+  },
+  {
+    "id": "UZB002D008",
+    "regionId": "UZB002",
+    "name": "Peshku",
+    "kind": "district"
+  },
+  {
+    "id": "UZB002D009",
+    "regionId": "UZB002",
+    "name": "Kogon",
+    "kind": "district"
+  },
+  {
+    "id": "UZB005D003",
+    "regionId": "UZB005",
+    "name": "Qiziltepa",
+    "kind": "district"
+  },
+  {
+    "id": "UZB002D010",
+    "regionId": "UZB002",
+    "name": "Kogon shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB002D011",
+    "regionId": "UZB002",
+    "name": "Buxoro shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB007D002",
+    "regionId": "UZB007",
+    "name": "Paxtachi",
+    "kind": "district"
+  },
+  {
+    "id": "UZB002D012",
+    "regionId": "UZB002",
+    "name": "G'ijduvon",
+    "kind": "district"
+  },
+  {
+    "id": "UZB002D013",
+    "regionId": "UZB002",
+    "name": "Vobkent",
+    "kind": "district"
+  },
+  {
+    "id": "UZB005D004",
+    "regionId": "UZB005",
+    "name": "Karmana",
+    "kind": "district"
+  },
+  {
+    "id": "UZB005D005",
+    "regionId": "UZB005",
+    "name": "Navbahor",
+    "kind": "district"
+  },
+  {
+    "id": "UZB004D005",
+    "regionId": "UZB004",
+    "name": "Kitob",
+    "kind": "district"
+  },
+  {
+    "id": "UZB004D006",
+    "regionId": "UZB004",
+    "name": "Qamashi",
+    "kind": "district"
+  },
+  {
+    "id": "UZB004D007",
+    "regionId": "UZB004",
+    "name": "Qarshi",
+    "kind": "district"
+  },
+  {
+    "id": "UZB004D008",
+    "regionId": "UZB004",
+    "name": "G'uzor",
+    "kind": "district"
+  },
+  {
+    "id": "UZB004D009",
+    "regionId": "UZB004",
+    "name": "Dehqonobod",
+    "kind": "district"
+  },
+  {
+    "id": "UZB004D010",
+    "regionId": "UZB004",
+    "name": "Koson",
+    "kind": "district"
+  },
+  {
+    "id": "UZB004D011",
+    "regionId": "UZB004",
+    "name": "Qarshi shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB004D012",
+    "regionId": "UZB004",
+    "name": "Chiroqchi",
+    "kind": "district"
+  },
+  {
+    "id": "UZB008D002",
+    "regionId": "UZB008",
+    "name": "Boysun",
+    "kind": "district"
+  },
+  {
+    "id": "UZB008D003",
+    "regionId": "UZB008",
+    "name": "Muzrabot",
+    "kind": "district"
+  },
+  {
+    "id": "UZB008D004",
+    "regionId": "UZB008",
+    "name": "Sherobod",
+    "kind": "district"
+  },
+  {
+    "id": "UZB008D005",
+    "regionId": "UZB008",
+    "name": "Angor",
+    "kind": "district"
+  },
+  {
+    "id": "UZB004D013",
+    "regionId": "UZB004",
+    "name": "Yakkabog'",
+    "kind": "district"
+  },
+  {
+    "id": "UZB004D014",
+    "regionId": "UZB004",
+    "name": "Shahrisabz",
+    "kind": "district"
+  },
+  {
+    "id": "UZB007D003",
+    "regionId": "UZB007",
+    "name": "Pastdarg'om",
+    "kind": "district"
+  },
+  {
+    "id": "UZB007D004",
+    "regionId": "UZB007",
+    "name": "Ishtixon",
+    "kind": "district"
+  },
+  {
+    "id": "UZB007D005",
+    "regionId": "UZB007",
+    "name": "Narpay",
+    "kind": "district"
+  },
+  {
+    "id": "UZB007D006",
+    "regionId": "UZB007",
+    "name": "Kattaqo'rg'on",
+    "kind": "district"
+  },
+  {
+    "id": "UZB005D006",
+    "regionId": "UZB005",
+    "name": "Xatirchi",
+    "kind": "district"
+  },
+  {
+    "id": "UZB007D007",
+    "regionId": "UZB007",
+    "name": "Kattaqo'rg'on shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB007D008",
+    "regionId": "UZB007",
+    "name": "Qo'shrabot",
+    "kind": "district"
+  },
+  {
+    "id": "UZB007D009",
+    "regionId": "UZB007",
+    "name": "Samarqand shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB007D010",
+    "regionId": "UZB007",
+    "name": "Urgut",
+    "kind": "district"
+  },
+  {
+    "id": "UZB007D011",
+    "regionId": "UZB007",
+    "name": "Samarqand",
+    "kind": "district"
+  },
+  {
+    "id": "UZB007D012",
+    "regionId": "UZB007",
+    "name": "Tayloq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB007D013",
+    "regionId": "UZB007",
+    "name": "Jomboy",
+    "kind": "district"
+  },
+  {
+    "id": "UZB007D014",
+    "regionId": "UZB007",
+    "name": "Payariq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB007D015",
+    "regionId": "UZB007",
+    "name": "Oqdaryo",
+    "kind": "district"
+  },
+  {
+    "id": "UZB003D001",
+    "regionId": "UZB003",
+    "name": "Forish",
+    "kind": "district"
+  },
+  {
+    "id": "UZB003D002",
+    "regionId": "UZB003",
+    "name": "G'allaorol",
+    "kind": "district"
+  },
+  {
+    "id": "UZB013D001",
+    "regionId": "UZB013",
+    "name": "Xiva",
+    "kind": "district"
+  },
+  {
+    "id": "UZB014D001",
+    "regionId": "UZB014",
+    "name": "Qorao'zak",
+    "kind": "district"
+  },
+  {
+    "id": "UZB014D002",
+    "regionId": "UZB014",
+    "name": "Qo'ng'irot",
+    "kind": "district"
+  },
+  {
+    "id": "UZB013D002",
+    "regionId": "UZB013",
+    "name": "Shovot",
+    "kind": "district"
+  },
+  {
+    "id": "UZB013D003",
+    "regionId": "UZB013",
+    "name": "Qo'shko'pir",
+    "kind": "district"
+  },
+  {
+    "id": "UZB014D003",
+    "regionId": "UZB014",
+    "name": "Amudaryo",
+    "kind": "district"
+  },
+  {
+    "id": "UZB013D004",
+    "regionId": "UZB013",
+    "name": "Gurlan",
+    "kind": "district"
+  },
+  {
+    "id": "UZB014D004",
+    "regionId": "UZB014",
+    "name": "Chimboy",
+    "kind": "district"
+  },
+  {
+    "id": "UZB014D005",
+    "regionId": "UZB014",
+    "name": "Qanliko'l",
+    "kind": "district"
+  },
+  {
+    "id": "UZB014D006",
+    "regionId": "UZB014",
+    "name": "Shumanay",
+    "kind": "district"
+  },
+  {
+    "id": "UZB014D007",
+    "regionId": "UZB014",
+    "name": "Xo'jayli",
+    "kind": "district"
+  },
+  {
+    "id": "UZB014D008",
+    "regionId": "UZB014",
+    "name": "Kegeyli",
+    "kind": "district"
+  },
+  {
+    "id": "UZB014D009",
+    "regionId": "UZB014",
+    "name": "Mo'ynoq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB014D010",
+    "regionId": "UZB014",
+    "name": "Nukus",
+    "kind": "district"
+  },
+  {
+    "id": "UZB014D011",
+    "regionId": "UZB014",
+    "name": "Taxtako'pir",
+    "kind": "district"
+  },
+  {
+    "id": "UZB014D012",
+    "regionId": "UZB014",
+    "name": "Nukus shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB014D013",
+    "regionId": "UZB014",
+    "name": "To'rtko'l",
+    "kind": "district"
+  },
+  {
+    "id": "UZB005D007",
+    "regionId": "UZB005",
+    "name": "Uchquduq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB013D005",
+    "regionId": "UZB013",
+    "name": "Xazorasp",
+    "kind": "district"
+  },
+  {
+    "id": "UZB005D008",
+    "regionId": "UZB005",
+    "name": "Konimex",
+    "kind": "district"
+  },
+  {
+    "id": "UZB005D009",
+    "regionId": "UZB005",
+    "name": "Tomdi",
+    "kind": "district"
+  },
+  {
+    "id": "UZB014D014",
+    "regionId": "UZB014",
+    "name": "Ellikkala",
+    "kind": "district"
+  },
+  {
+    "id": "UZB013D006",
+    "regionId": "UZB013",
+    "name": "Xonqa",
+    "kind": "district"
+  },
+  {
+    "id": "UZB013D007",
+    "regionId": "UZB013",
+    "name": "Yangiariq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB013D008",
+    "regionId": "UZB013",
+    "name": "Bog'ot",
+    "kind": "district"
+  },
+  {
+    "id": "UZB013D009",
+    "regionId": "UZB013",
+    "name": "Urganch",
+    "kind": "district"
+  },
+  {
+    "id": "UZB014D015",
+    "regionId": "UZB014",
+    "name": "Beruniy",
+    "kind": "district"
+  },
+  {
+    "id": "UZB013D010",
+    "regionId": "UZB013",
+    "name": "Yangibozor",
+    "kind": "district"
+  },
+  {
+    "id": "UZB013D011",
+    "regionId": "UZB013",
+    "name": "Urganch shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB005D010",
+    "regionId": "UZB005",
+    "name": "Zarafshon shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB012D001",
+    "regionId": "UZB012",
+    "name": "Bog'dod",
+    "kind": "district"
+  },
+  {
+    "id": "UZB003D003",
+    "regionId": "UZB003",
+    "name": "Yangiobod",
+    "kind": "district"
+  },
+  {
+    "id": "UZB008D006",
+    "regionId": "UZB008",
+    "name": "Sariosiyo",
+    "kind": "district"
+  },
+  {
+    "id": "UZB008D007",
+    "regionId": "UZB008",
+    "name": "Jarqo'rg'on",
+    "kind": "district"
+  },
+  {
+    "id": "UZB008D008",
+    "regionId": "UZB008",
+    "name": "Termiz shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB008D009",
+    "regionId": "UZB008",
+    "name": "Qiziriq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB008D010",
+    "regionId": "UZB008",
+    "name": "Sho'rchi",
+    "kind": "district"
+  },
+  {
+    "id": "UZB008D011",
+    "regionId": "UZB008",
+    "name": "Qumqo'rg'on",
+    "kind": "district"
+  },
+  {
+    "id": "UZB008D012",
+    "regionId": "UZB008",
+    "name": "Uzun",
+    "kind": "district"
+  },
+  {
+    "id": "UZB008D013",
+    "regionId": "UZB008",
+    "name": "Oltinsoy",
+    "kind": "district"
+  },
+  {
+    "id": "UZB008D014",
+    "regionId": "UZB008",
+    "name": "Denov",
+    "kind": "district"
+  },
+  {
+    "id": "UZB003D004",
+    "regionId": "UZB003",
+    "name": "Jizzax shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB003D005",
+    "regionId": "UZB003",
+    "name": "Baxmal",
+    "kind": "district"
+  },
+  {
+    "id": "UZB007D016",
+    "regionId": "UZB007",
+    "name": "Bulung'ur",
+    "kind": "district"
+  },
+  {
+    "id": "UZB003D006",
+    "regionId": "UZB003",
+    "name": "Sharof Rashidov",
+    "kind": "district"
+  },
+  {
+    "id": "UZB003D007",
+    "regionId": "UZB003",
+    "name": "Zafarobod",
+    "kind": "district"
+  },
+  {
+    "id": "UZB003D008",
+    "regionId": "UZB003",
+    "name": "Zarbdor",
+    "kind": "district"
+  },
+  {
+    "id": "UZB003D009",
+    "regionId": "UZB003",
+    "name": "Zomin",
+    "kind": "district"
+  },
+  {
+    "id": "UZB009D001",
+    "regionId": "UZB009",
+    "name": "Sardoba",
+    "kind": "district"
+  },
+  {
+    "id": "UZB003D010",
+    "regionId": "UZB003",
+    "name": "Paxtakor",
+    "kind": "district"
+  },
+  {
+    "id": "UZB003D011",
+    "regionId": "UZB003",
+    "name": "Do'stlik",
+    "kind": "district"
+  },
+  {
+    "id": "UZB009D002",
+    "regionId": "UZB009",
+    "name": "Xovos",
+    "kind": "district"
+  },
+  {
+    "id": "UZB009D003",
+    "regionId": "UZB009",
+    "name": "Mirzaobod",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D001",
+    "regionId": "UZB011",
+    "name": "Bekobod",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D002",
+    "regionId": "UZB012",
+    "name": "O'zbekiston",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D003",
+    "regionId": "UZB012",
+    "name": "Beshariq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D004",
+    "regionId": "UZB012",
+    "name": "So'x",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D005",
+    "regionId": "UZB012",
+    "name": "Farg'ona",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D002",
+    "regionId": "UZB011",
+    "name": "Bekobod shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB009D004",
+    "regionId": "UZB009",
+    "name": "Boyovut",
+    "kind": "district"
+  },
+  {
+    "id": "UZB009D005",
+    "regionId": "UZB009",
+    "name": "Shirin shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB009D006",
+    "regionId": "UZB009",
+    "name": "Yangiyer shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB012D006",
+    "regionId": "UZB012",
+    "name": "Rishton",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D007",
+    "regionId": "UZB012",
+    "name": "Oltiariq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D008",
+    "regionId": "UZB012",
+    "name": "Uchko'prik",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D009",
+    "regionId": "UZB012",
+    "name": "Quvasoy shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB012D010",
+    "regionId": "UZB012",
+    "name": "Farg'ona shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB006D001",
+    "regionId": "UZB006",
+    "name": "Pop",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D003",
+    "regionId": "UZB011",
+    "name": "O'rtachirchiq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB009D007",
+    "regionId": "UZB009",
+    "name": "Guliston shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB009D008",
+    "regionId": "UZB009",
+    "name": "Sayxunobod",
+    "kind": "district"
+  },
+  {
+    "id": "UZB003D012",
+    "regionId": "UZB003",
+    "name": "Mirzacho'l",
+    "kind": "district"
+  },
+  {
+    "id": "UZB003D013",
+    "regionId": "UZB003",
+    "name": "Arnasoy",
+    "kind": "district"
+  },
+  {
+    "id": "UZB009D009",
+    "regionId": "UZB009",
+    "name": "Guliston",
+    "kind": "district"
+  },
+  {
+    "id": "UZB009D010",
+    "regionId": "UZB009",
+    "name": "Oqoltin",
+    "kind": "district"
+  },
+  {
+    "id": "UZB009D011",
+    "regionId": "UZB009",
+    "name": "Sirdaryo",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D004",
+    "regionId": "UZB011",
+    "name": "Qiyichirchiq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D005",
+    "regionId": "UZB011",
+    "name": "Chinoz",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D006",
+    "regionId": "UZB011",
+    "name": "Ohangaron",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D007",
+    "regionId": "UZB011",
+    "name": "Bo'ka",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D008",
+    "regionId": "UZB011",
+    "name": "Oqqo'rg'on",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D009",
+    "regionId": "UZB011",
+    "name": "Pskent",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D010",
+    "regionId": "UZB011",
+    "name": "Olmaliq shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB011D011",
+    "regionId": "UZB011",
+    "name": "Ohangaron shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB010D001",
+    "regionId": "UZB010",
+    "name": "Bektemir",
+    "kind": "district"
+  },
+  {
+    "id": "UZB010D002",
+    "regionId": "UZB010",
+    "name": "Sirg'ali",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D012",
+    "regionId": "UZB011",
+    "name": "Yangiyo'l",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D013",
+    "regionId": "UZB011",
+    "name": "Yangiyo'l shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB011D014",
+    "regionId": "UZB011",
+    "name": "Zangiota",
+    "kind": "district"
+  },
+  {
+    "id": "UZB010D003",
+    "regionId": "UZB010",
+    "name": "Chilonzor",
+    "kind": "district"
+  },
+  {
+    "id": "UZB010D004",
+    "regionId": "UZB010",
+    "name": "Uchtepa",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D015",
+    "regionId": "UZB011",
+    "name": "Toshkent",
+    "kind": "district"
+  },
+  {
+    "id": "UZB010D005",
+    "regionId": "UZB010",
+    "name": "Yakkasaroy",
+    "kind": "district"
+  },
+  {
+    "id": "UZB010D006",
+    "regionId": "UZB010",
+    "name": "Olmazor",
+    "kind": "district"
+  },
+  {
+    "id": "UZB010D007",
+    "regionId": "UZB010",
+    "name": "Shayxontoxur",
+    "kind": "district"
+  },
+  {
+    "id": "UZB010D008",
+    "regionId": "UZB010",
+    "name": "Yunusobod",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D016",
+    "regionId": "UZB011",
+    "name": "Yuqorichirchiq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D017",
+    "regionId": "UZB011",
+    "name": "Parkent",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D018",
+    "regionId": "UZB011",
+    "name": "Angren shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB011D019",
+    "regionId": "UZB011",
+    "name": "Qibray",
+    "kind": "district"
+  },
+  {
+    "id": "UZB010D009",
+    "regionId": "UZB010",
+    "name": "Yashnobod",
+    "kind": "district"
+  },
+  {
+    "id": "UZB010D010",
+    "regionId": "UZB010",
+    "name": "Mirobod",
+    "kind": "district"
+  },
+  {
+    "id": "UZB010D011",
+    "regionId": "UZB010",
+    "name": "Mirzo Ulug'bek",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D020",
+    "regionId": "UZB011",
+    "name": "Bo'stonliq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB011D021",
+    "regionId": "UZB011",
+    "name": "Chirchiq shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB001D001",
+    "regionId": "UZB001",
+    "name": "Andijon",
+    "kind": "district"
+  },
+  {
+    "id": "UZB001D002",
+    "regionId": "UZB001",
+    "name": "Ulug'nor",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D011",
+    "regionId": "UZB012",
+    "name": "Qo'qon shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB012D012",
+    "regionId": "UZB012",
+    "name": "Furqat",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D013",
+    "regionId": "UZB012",
+    "name": "Qo'shtepa",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D014",
+    "regionId": "UZB012",
+    "name": "Buvayda",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D015",
+    "regionId": "UZB012",
+    "name": "Dang'ara",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D016",
+    "regionId": "UZB012",
+    "name": "Yozyovon",
+    "kind": "district"
+  },
+  {
+    "id": "UZB006D002",
+    "regionId": "UZB006",
+    "name": "Mingbuloq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB001D003",
+    "regionId": "UZB001",
+    "name": "Xo'jaobod",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D017",
+    "regionId": "UZB012",
+    "name": "Quva",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D018",
+    "regionId": "UZB012",
+    "name": "Toshloq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB012D019",
+    "regionId": "UZB012",
+    "name": "Marg'ilon shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB001D004",
+    "regionId": "UZB001",
+    "name": "Marxamat",
+    "kind": "district"
+  },
+  {
+    "id": "UZB001D005",
+    "regionId": "UZB001",
+    "name": "Asaka",
+    "kind": "district"
+  },
+  {
+    "id": "UZB001D006",
+    "regionId": "UZB001",
+    "name": "Shaxrixon",
+    "kind": "district"
+  },
+  {
+    "id": "UZB001D007",
+    "regionId": "UZB001",
+    "name": "Bo'z",
+    "kind": "district"
+  },
+  {
+    "id": "UZB001D008",
+    "regionId": "UZB001",
+    "name": "Jalaquduq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB001D009",
+    "regionId": "UZB001",
+    "name": "Buloqboshi",
+    "kind": "district"
+  },
+  {
+    "id": "UZB001D010",
+    "regionId": "UZB001",
+    "name": "Qo'rg'ontepa",
+    "kind": "district"
+  },
+  {
+    "id": "UZB006D003",
+    "regionId": "UZB006",
+    "name": "Norin",
+    "kind": "district"
+  },
+  {
+    "id": "UZB006D004",
+    "regionId": "UZB006",
+    "name": "Chust",
+    "kind": "district"
+  },
+  {
+    "id": "UZB006D005",
+    "regionId": "UZB006",
+    "name": "Namangan",
+    "kind": "district"
+  },
+  {
+    "id": "UZB006D006",
+    "regionId": "UZB006",
+    "name": "To'raqo'rg'on",
+    "kind": "district"
+  },
+  {
+    "id": "UZB001D011",
+    "regionId": "UZB001",
+    "name": "Baliqchi",
+    "kind": "district"
+  },
+  {
+    "id": "UZB006D007",
+    "regionId": "UZB006",
+    "name": "Yangiqo'rg'on",
+    "kind": "district"
+  },
+  {
+    "id": "UZB006D008",
+    "regionId": "UZB006",
+    "name": "Kosonsoy",
+    "kind": "district"
+  },
+  {
+    "id": "UZB006D009",
+    "regionId": "UZB006",
+    "name": "Namangan shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB006D010",
+    "regionId": "UZB006",
+    "name": "Uychi",
+    "kind": "district"
+  },
+  {
+    "id": "UZB006D011",
+    "regionId": "UZB006",
+    "name": "Chortoq",
+    "kind": "district"
+  },
+  {
+    "id": "UZB001D012",
+    "regionId": "UZB001",
+    "name": "Xonobod shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB001D013",
+    "regionId": "UZB001",
+    "name": "Oltinko'l",
+    "kind": "district"
+  },
+  {
+    "id": "UZB001D014",
+    "regionId": "UZB001",
+    "name": "Andijon shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB006D012",
+    "regionId": "UZB006",
+    "name": "Uchqo'rg'on",
+    "kind": "district"
+  },
+  {
+    "id": "UZB001D015",
+    "regionId": "UZB001",
+    "name": "Izboskan",
+    "kind": "district"
+  },
+  {
+    "id": "UZB001D016",
+    "regionId": "UZB001",
+    "name": "Paxtaobod",
+    "kind": "district"
+  },
+  {
+    "id": "UZB013D012",
+    "regionId": "UZB013",
+    "name": "Xiva shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB011D022",
+    "regionId": "UZB011",
+    "name": "Nurafshon shahri",
+    "kind": "city"
+  },
+  {
+    "id": "UZB004D015",
+    "regionId": "UZB004",
+    "name": "Shahrisabz shahri",
+    "kind": "city"
+  }
+]

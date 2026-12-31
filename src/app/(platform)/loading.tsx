@@ -1,0 +1,1 @@
+export default function Loading(){return <div className="homepage-loading" aria-label="E’lonlar yuklanmoqda"><div className="skeleton" style={{height:320}}/><div className="product-grid">{Array.from({length:8},(_,i)=><div className="skeleton" style={{height:300}} key={i}/>)}</div></div>}

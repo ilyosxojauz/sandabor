@@ -1,0 +1,14 @@
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { getSession } from '@/features/auth/session';
+import { getDatabase } from '@/lib/database';
+import { changeListingStatus } from '@/features/listings/actions';
+
+export default async function MyListings(){
+ const session=await getSession();if(!session?.user)redirect('/login?returnTo=%2Fmy-listings');
+ const db=getDatabase();let items;
+ try{items=await db?.listing.findMany({where:{ownerId:session.user.id},include:{offers:{where:{status:'ACCEPTED',OR:[{agreement:null},{agreement:{status:{notIn:['COMPLETED','CANCELLED']}}}]},select:{id:true}},offeredIn:{where:{status:'ACCEPTED',OR:[{agreement:null},{agreement:{status:{notIn:['COMPLETED','CANCELLED']}}}]},select:{id:true}}},orderBy:{createdAt:'desc'}})}catch{return <div className="location-empty"><h1>E’lonlarni yuklab bo‘lmadi</h1><p>Keyinroq qayta urinib ko‘ring.</p></div>}
+ if(!items)return <div className="location-empty"><h1>Ma’lumotlar bazasi ulanmagan</h1></div>;
+ const statuses:Record<string,string>={DRAFT:'Qoralama',PENDING_REVIEW:'Tekshiruvda',ACTIVE:'Faol',REJECTED:'Rad etilgan',PAUSED:'To‘xtatilgan',ARCHIVED:'Arxivlangan',COMPLETED:'Yakunlangan'};
+ return <div className="create-page"><h1 className="page-title">Mening e’lonlarim</h1><p><Link href="/offers" className="text-action">Takliflar</Link></p>{items.length===0?<div className="location-empty"><p>Hozircha e’lonlaringiz yo‘q.</p><Link href="/" className="text-action">Bosh sahifaga qaytish</Link></div>:<div className="my-listings">{items.map(item=><article key={item.id}><div><strong>{item.title}</strong><p>{statuses[item.status]} · {item.type==='REQUEST'?'Kerak':item.type==='RENTAL'?'Ijara':'Barter'}</p>{item.rejectionReason&&<p>Rad etish sababi: {item.rejectionReason}</p>}</div><div className="listing-owner-actions">{item.status==='ACTIVE'&&<Link href={'/listing/'+item.id}>Ko‘rish</Link>}{!['ARCHIVED','COMPLETED'].includes(item.status)&&<Link href={'/my-listings/'+item.id+'/edit'}>Tahrirlash</Link>}{(item.status==='ACTIVE'||(item.status==='PAUSED'&&!item.ownerPaused&&(item.offers.length+item.offeredIn.length)>0))&&<form action={changeListingStatus}><input type="hidden" name="id" value={item.id}/><input type="hidden" name="action" value="PAUSED"/><button type="submit">To‘xtatish</button></form>}{item.status==='PAUSED'&&(item.offers.length+item.offeredIn.length)===0&&<form action={changeListingStatus}><input type="hidden" name="id" value={item.id}/><input type="hidden" name="action" value="RESUME"/><button type="submit">Faollashtirish</button></form>}{!['ARCHIVED','COMPLETED'].includes(item.status)&&<form action={changeListingStatus}><input type="hidden" name="id" value={item.id}/><input type="hidden" name="action" value="ARCHIVED"/><button type="submit">Arxivlash</button></form>}</div></article>)}</div>}</div>;
+}

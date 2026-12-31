@@ -1,0 +1,3 @@
+ALTER TYPE "ListingStatus" ADD VALUE IF NOT EXISTS 'REJECTED';
+ALTER TABLE "User" ADD COLUMN "isModerator" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "Listing" ADD COLUMN "availability" TEXT, ADD COLUMN "rejectionReason" TEXT;

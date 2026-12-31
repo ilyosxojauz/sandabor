@@ -1,0 +1,345 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ListingType {
+  BARTER
+  REQUEST
+  RENTAL
+}
+
+enum ListingStatus {
+  DRAFT
+  PENDING_REVIEW
+  ACTIVE
+  PAUSED
+  REJECTED
+  ARCHIVED
+  COMPLETED
+}
+
+enum RentalPeriod {
+  HOURLY
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+enum FulfillmentType {
+  BARTER
+  RENTAL
+}
+
+enum OfferStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  WITHDRAWN
+}
+
+enum AgreementStatus {
+  HANDOVER_PENDING
+  RENTAL_ACTIVE
+  RETURN_PENDING
+  COMPLETED
+  CANCELLED
+  DISPUTED
+}
+
+enum DisputeStatus {
+  OPEN
+  IN_REVIEW
+  RESOLVED
+}
+
+enum DisputeOutcome {
+  RETURNED
+  UNRESOLVED
+  NEEDS_INFO
+}
+
+enum ConfirmationPhase {
+  HANDOVER
+  RETURN
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  isModerator   Boolean   @default(false)
+  isAdmin       Boolean   @default(false)
+  suspended     Boolean   @default(false)
+  name          String
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  listings      Listing[]
+  sentOffers    Offer[] @relation("OfferSender")
+  receivedOffers Offer[] @relation("OfferOwner")
+  messages      Message[]
+  notifications Notification[]
+  settings      UserSettings?
+}
+
+model UserSettings {
+  userId          String @id
+  user            User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName     String @default("")
+  phone           String @default("")
+  bio             String @default("")
+  locationId      String @default("")
+  profilePublic   Boolean @default(false)
+  phonePublic     Boolean @default(false)
+  locationPublic  Boolean @default(false)
+  mutedEvents     String[] @default([])
+  blockedIds      String[] @default([])
+}
+
+model AdminAudit {
+  id        String   @id @default(cuid())
+  actorId   String
+  action    String
+  targetId  String
+  reason    String
+  createdAt DateTime @default(now())
+  @@index([createdAt, id])
+  @@index([targetId, createdAt])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  @@index([identifier])
+}
+
+model RateLimit {
+  id          String @id @default(cuid())
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+}
+
+model Listing {
+  id               String            @id @default(cuid())
+  ownerId          String
+  owner            User              @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  type             ListingType
+  status           ListingStatus     @default(DRAFT)
+  title            String
+  description      String
+  category         String
+  locationId       String
+  condition        String
+  imageUrls        String[]
+  exchangeWanted   String?
+  acceptsOther     Boolean?
+  fulfillmentTypes FulfillmentType[]
+  requestedPeriod  String?
+  rentalPrice      Int?
+  rentalPeriod     RentalPeriod?
+  refundableDeposit Int?
+  productValue     Int?
+  returnTerms      String?
+  availability     String?
+  rejectionReason  String?
+  ownerPaused      Boolean           @default(false)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  offers           Offer[]          @relation("TargetListing")
+  offeredIn        Offer[]          @relation("OfferedListing")
+  @@index([status, type, createdAt])
+  @@index([ownerId, status])
+  @@index([locationId, status])
+}
+
+model Offer {
+  id                 String          @id @default(cuid())
+  listingId          String
+  listing            Listing         @relation("TargetListing", fields: [listingId], references: [id], onDelete: Restrict)
+  senderId           String
+  sender             User            @relation("OfferSender", fields: [senderId], references: [id], onDelete: Restrict)
+  ownerId            String
+  owner              User            @relation("OfferOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  offeredListingId   String?
+  offeredListing     Listing?        @relation("OfferedListing", fields: [offeredListingId], references: [id], onDelete: SetNull)
+  kind               FulfillmentType
+  status             OfferStatus     @default(PENDING)
+  offeredDescription String
+  expectedDescription String?
+  rentalStart        DateTime?       @db.Date
+  rentalEnd          DateTime?       @db.Date
+  rentalTerms        String?
+  rentalPrice        Int?
+  rentalPeriod       RentalPeriod?
+  refundableDeposit  Int?
+  productValue       Int?
+  returnTerms        String?
+  senderAcknowledgedAt DateTime?
+  ownerAcknowledgedAt DateTime?
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+  conversation       Conversation?
+  agreement          Agreement?
+  @@index([listingId, status])
+  @@index([senderId, createdAt])
+  @@index([ownerId, createdAt])
+}
+
+model Agreement {
+  id                String          @id @default(cuid())
+  offerId           String          @unique
+  offer             Offer           @relation(fields: [offerId], references: [id], onDelete: Restrict)
+  status            AgreementStatus @default(HANDOVER_PENDING)
+  rentalStart       DateTime?       @db.Date
+  rentalEnd         DateTime?       @db.Date
+  rentalPrice       Int?
+  rentalPeriod      RentalPeriod?
+  refundableDeposit Int?
+  productValue      Int?
+  returnTerms       String?
+  rentalTerms       String?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  confirmations     AgreementConfirmation[]
+  events            AgreementEvent[]
+  dispute           Dispute?
+}
+
+model AgreementConfirmation {
+  id          String            @id @default(cuid())
+  agreementId String
+  agreement   Agreement         @relation(fields: [agreementId], references: [id], onDelete: Restrict)
+  actorId     String
+  phase       ConfirmationPhase
+  condition   String?
+  evidence    String?
+  createdAt   DateTime          @default(now())
+  @@unique([agreementId, actorId, phase])
+}
+
+model AgreementEvent {
+  id          String    @id @default(cuid())
+  agreementId String
+  agreement   Agreement @relation(fields: [agreementId], references: [id], onDelete: Restrict)
+  actorId     String?
+  kind        String
+  detail      String?
+  createdAt   DateTime  @default(now())
+  @@index([agreementId, createdAt])
+}
+
+model Dispute {
+  id          String        @id @default(cuid())
+  agreementId String        @unique
+  agreement   Agreement     @relation(fields: [agreementId], references: [id], onDelete: Restrict)
+  openedBy    String
+  reason      String
+  status      DisputeStatus @default(OPEN)
+  decision    String?
+  moderatorId String?
+  outcome     DisputeOutcome?
+  ownerConfirmedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  evidence    DisputeEvidence[]
+  decisions   DisputeDecision[]
+  @@index([status, createdAt])
+}
+
+model DisputeEvidence {
+  id        String   @id @default(cuid())
+  disputeId String
+  dispute   Dispute  @relation(fields: [disputeId], references: [id], onDelete: Restrict)
+  actorId   String
+  detail    String
+  imageName String?
+  createdAt DateTime @default(now())
+  @@index([disputeId, createdAt])
+}
+
+model DisputeDecision {
+  id        String         @id @default(cuid())
+  disputeId String
+  dispute   Dispute        @relation(fields: [disputeId], references: [id], onDelete: Restrict)
+  actorId   String
+  outcome   DisputeOutcome
+  reason    String
+  createdAt DateTime       @default(now())
+  @@index([disputeId, createdAt])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  text      String
+  href      String
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+  @@index([userId, readAt, createdAt])
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  offerId   String    @unique
+  offer     Offer     @relation(fields: [offerId], references: [id], onDelete: Restrict)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Restrict)
+  senderId       String
+  sender         User         @relation(fields: [senderId], references: [id], onDelete: Restrict)
+  body           String
+  createdAt      DateTime     @default(now())
+  readAt         DateTime?
+  @@index([conversationId, createdAt])
+}

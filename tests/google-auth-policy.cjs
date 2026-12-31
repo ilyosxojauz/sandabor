@@ -1,0 +1,24 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Isolated configuration tests, no external login or database writes. */
+const assert=require('node:assert/strict');const fs=require('node:fs');const vm=require('node:vm');const ts=require('typescript');
+function load(file,env,dependencies={}){const testModule={exports:{}};const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;vm.runInNewContext(code,{module:testModule,exports:testModule.exports,process:{env},URL,require:name=>name==='server-only'?{}:name in dependencies?dependencies[name]:require(name)});return testModule.exports}
+// These placeholders are restricted to this isolated VM and never sent to Google.
+const env={NODE_ENV:'development',BETTER_AUTH_URL:'http://localhost:3000',BETTER_AUTH_SECRET:'local-test-only-'.repeat(4),GOOGLE_CLIENT_ID:'test-only.apps.googleusercontent.com',GOOGLE_CLIENT_SECRET:'test-only'};
+const google=load('src/lib/google-auth.ts',env);
+class APIError extends Error{constructor(status,body){super(body.message);this.status=status}}
+function options(environment){return load('src/lib/auth.ts',environment,{'better-auth':{betterAuth:opts=>opts},'better-auth/adapters/prisma':{prismaAdapter:()=>({})},'better-auth/next-js':{nextCookies:()=>({})},'./database':{getDatabase:()=>({})},'./mail':{mailConfigured:()=>false,sendAuthMail:()=>{throw Error('No mail allowed')}},'better-auth/api':{APIError,createAuthMiddleware:fn=>fn},'./google-auth':load('src/lib/google-auth.ts',environment)}).getAuth()}
+async function main(){
+ assert.equal(load('src/lib/google-auth.ts',{}).googleAuthOptions(),undefined);
+ assert.equal(load('src/lib/google-auth.ts',{GOOGLE_CLIENT_ID:'test-only'}).googleAuthOptions(),undefined);
+ const provider=google.googleAuthOptions();for(const value of [false,undefined,'true',1])assert.equal(provider.mapProfileToUser({email_verified:value}).emailVerified,false);assert.equal(provider.mapProfileToUser({email_verified:true}).emailVerified,true);
+ const {google:googleProvider}=await import('@better-auth/core/social-providers');
+ const url=await googleProvider(provider).createAuthorizationURL({state:'test-only-state',codeVerifier:'test-only-verifier',redirectURI:'http://localhost:3000/api/auth/callback/google'});
+ assert.equal(url.origin,'https://accounts.google.com');assert.deepEqual(url.searchParams.get('scope').split(' ').sort(),['email','openid','profile']);assert.equal(url.searchParams.get('redirect_uri'),'http://localhost:3000/api/auth/callback/google');assert.equal(url.searchParams.get('access_type'),'online');assert.notEqual(url.searchParams.get('include_granted_scopes'),'true');assert.equal(provider.disableIdTokenSignIn,true);assert.equal(provider.requireEmailVerification,true);
+ const config=options(env);assert.equal(config.account.accountLinking.enabled,false);assert.equal(config.account.accountLinking.allowDifferentEmails,false);assert.equal(config.account.encryptOAuthTokens,true);assert.equal(config.emailAndPassword.enabled,true);assert.equal(config.emailAndPassword.revokeSessionsOnPasswordReset,true);assert.equal(config.advanced.defaultCookieAttributes.httpOnly,true);assert.equal(config.advanced.defaultCookieAttributes.sameSite,'lax');assert.equal(config.trustedOrigins[0],env.BETTER_AUTH_URL);assert.notEqual(config.advanced.disableCSRFCheck,true);assert.notEqual(config.advanced.disableOriginCheck,true);assert.ok(config.rateLimit.customRules['/sign-in/social']);
+ for(const body of [{provider:'google',scopes:['gmail']},{provider:'google',additionalParams:{scope:'drive'}},{provider:'google',idToken:{token:'test-only'}},{provider:'other'}])await assert.rejects(config.hooks.before({path:'/sign-in/social',body}),e=>e.status==='BAD_REQUEST');
+ await config.hooks.before({path:'/sign-in/social',body:{provider:'google',callbackURL:'/listing/demo-0?action=offer'}});
+ await assert.rejects(options({...env,GOOGLE_CLIENT_SECRET:''}).hooks.before({path:'/sign-in/social',body:{provider:'google'}}),e=>e.status==='SERVICE_UNAVAILABLE');
+ assert.equal(options({...env,NODE_ENV:'production'}),null);assert.equal(options({...env,NODE_ENV:'production',BETTER_AUTH_URL:'https://sandabor.example'}).advanced.useSecureCookies,true);
+ const {safeReturnTo}=load('src/features/auth/return-to.ts',{});for(const action of ['offer','rental','conversation'])assert.equal(safeReturnTo('/listing/test?action='+action),'/listing/test?action='+action);for(const value of ['https://evil.example','//evil.example','/login?returnTo=https://evil.example','/listing/test?redirect=https://evil.example'])assert.equal(safeReturnTo(value),'/');
+ console.log('Google configuration tests passed: scopes, verified-email mapping, linking disabled, return targets, HTTPS, cookies and request guards. No Google login or database session was performed.');
+}
+main().catch(e=>{console.error(e.message);process.exitCode=1});
